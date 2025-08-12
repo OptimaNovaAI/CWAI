@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carl Willis • AI Roadmap Dashboard (Interactive SVG)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #101733;
+      --panel2: #0f1a3a;
+      --text: #e9ecf5;
+      --muted: #a9b1c7;
+      --accent: #6aa0ff;
+      --accent2: #6efacc;
+      --danger: #ff6a8b;
+      --ok: #8bff6a;
+      --warn: #ffd36a;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(1200px 700px at 65% 20%, #151b39 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    header { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    header h1 { font-size: 20px; margin: 0; letter-spacing: 0.2px; }
+    header .meta { font-size: 12px; color: var(--muted); }
+    .wrap { display: grid; grid-template-columns: 1fr 360px; gap: 18px; padding: 0 16px 18px; }
+    .board { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 10px; }
+    .side { background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; position: sticky; top: 12px; height: calc(100dvh - 100px); overflow: auto; }
+    .side h2 { margin: 0 0 8px; font-size: 18px; }
+    .side p, .side li { color: var(--muted); line-height: 1.5; }
+    .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { border: 1px solid rgba(255,255,255,0.14); padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; user-select: none; }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cta { margin-top: 14px; display: grid; gap: 10px; }
+    .cta a { text-decoration: none; color: var(--text); background: linear-gradient(180deg, #1b2a5e, #13224c); border: 1px solid rgba(106,160,255,0.45); padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+    .cta a:hover { filter: brightness(1.1); }
+    .legend { display: flex; gap: 12px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 6px; }
+    .kbd { font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace; background: #0b132b; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 2px 6px; font-size: 12px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    svg { width: 100%; height: auto; display: block; }
+    .tip { fill: var(--muted); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Carl Willis • AI Roadmap Dashboard</h1>
+    <div class="meta">Interactive quick start for a D.C. anchor and reporter adopting AI</div>
+  </header>
+
+  <div class="wrap">
+    <div class="board">
+      <!-- Responsive interactive SVG -->
+      <svg viewBox="0 0 1200 760" role="img" aria-label="Interactive roadmap">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b2a5e" />
+            <stop offset="100%" stop-color="#0f1a3a" />
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#113c62" />
+            <stop offset="100%" stop-color="#0e2a49" />
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+            <feOffset dx="0" dy="2" result="o"/>
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.25"/>
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode in="o"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <style>
+            .card { cursor: pointer; }
+            .card:hover rect { stroke: #6aa0ff; }
+            .title { fill: #e9ecf5; font-size: 16px; font-weight: 700; letter-spacing: .2px; }
+            .caption { fill: #a9b1c7; font-size: 12px; }
+            .kpi { fill: #e9ecf5; font-size: 28px; font-weight: 700; }
+            .pill { fill: #6aa0ff; }
+            .month { fill: #09132d; }
+          </style>
+        </defs>
+
+        <!-- Grid backdrop -->
+        <g opacity="0.18">
+          <rect x="0" y="0" width="1200" height="760" fill="url(#g1)" />
+          <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+            <!-- vertical lines -->
+            <g>
+              <path d="M80 60 v640" />
+              <path d="M380 60 v640" />
+              <path d="M680 60 v640" />
+              <path d="M980 60 v640" />
+            </g>
+            <!-- horizontal lines -->
+            <g>
+              <path d="M80 60 h1040" />
+              <path d="M80 240 h1040" />
+              <path d="M80 420 h1040" />
+              <path d="M80 600 h1040" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Header block -->
+        <g transform="translate(80,60)">
+          <rect width="1040" height="140" rx="16" fill="url(#g2)" filter="url(#soft)" />
+          <text x="24" y="44" class="title">AI Adoption Roadmap</text>
+          <text x="24" y="72" class="caption">Built for a metro anchor and field reporter. Click any card to see steps, tools, and prompts.</text>
+          
+          <!-- KPI chips -->
+          <g transform="translate(24,90)">
+            <rect width="150" height="34" rx="8" fill="#142757" stroke="#2b4ea3" stroke-opacity="0.6" />
+            <text x="12" y="22" class="caption">Time saved target</text>
+            <text x="122" y="22" class="caption" text-anchor="end">10 hrs wk</text>
+          </g>
+          <g transform="translate(184,90)">
+            <rect width="190" height="34" rx="8" fill="#142757" stroke="#2b4ea3" stroke-opacity="0.6" />
+            <text x="12" y="22" class="caption">Accuracy and verification</text>
+            <text x="170" y="22" class="caption" text-anchor="end">trust first</text>
+          </g>
+          <g transform="translate(384,90)">
+            <rect width="200" height="34" rx="8" fill="#142757" stroke="#2b4ea3" stroke-opacity="0.6" />
+            <text x="12" y="22" class="caption">On air prep</text>
+            <text x="180" y="22" class="caption" text-anchor="end">faster briefs</text>
+          </g>
+        </g>
+
+        <!-- Month swimlanes -->
+        <g transform="translate(80,220)">
+          <!-- 0-3 months -->
+          <g class="card" data-panel="m3" transform="translate(0,0)">
+            <rect width="300" height="170" rx="14" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="30" class="title">0 to 3 months</text>
+            <text x="16" y="56" class="caption">Setup and quick wins</text>
+            <text x="16" y="92" class="caption">• Transcription pipeline
+• Research copilot
+• Draft to air script flow</text>
+            <text x="16" y="152" class="caption">Click to view steps</text>
+          </g>
+          <!-- 3-6 months -->
+          <g class="card" data-panel="m6" transform="translate(300,0)">
+            <rect width="300" height="170" rx="14" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="30" class="title">3 to 6 months</text>
+            <text x="16" y="56" class="caption">Workflows and templates</text>
+            <text x="16" y="92" class="caption">• Investigative research kit
+• FOIA assistant
+• Style tuned scriptwriter</text>
+            <text x="16" y="152" class="caption">Click to view steps</text>
+          </g>
+          <!-- 6-9 months -->
+          <g class="card" data-panel="m9" transform="translate(600,0)">
+            <rect width="300" height="170" rx="14" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="30" class="title">6 to 9 months</text>
+            <text x="16" y="56" class="caption">Scale and collaboration</text>
+            <text x="16" y="92" class="caption">• Segment library
+• B-roll finder
+• Fact check console</text>
+            <text x="16" y="152" class="caption">Click to view steps</text>
+          </g>
+          <!-- 9-12 months -->
+          <g class="card" data-panel="m12" transform="translate(900,0)">
+            <rect width="300" height="170" rx="14" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="30" class="title">9 to 12 months</text>
+            <text x="16" y="56" class="caption">Personalization and IP</text>
+            <text x="16" y="92" class="caption">• Personal voice model
+• Evergreen explainers
+• Revenue experiments</text>
+            <text x="16" y="152" class="caption">Click to view steps</text>
+          </g>
+        </g>
+
+        <!-- Quick actions row -->
+        <g transform="translate(80,420)">
+          <text x="0" y="0" class="title">Quick actions</text>
+          <g class="card" data-panel="qa1" transform="translate(0,16)">
+            <rect width="260" height="150" rx="12" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="34" class="caption">Pitch generator</text>
+            <text x="16" y="70" class="caption">Turn notes into concise pitches with sources and angles</text>
+            <text x="16" y="126" class="caption">Click for prompt</text>
+          </g>
+          <g class="card" data-panel="qa2" transform="translate(280,16)">
+            <rect width="260" height="150" rx="12" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="34" class="caption">Script builder</text>
+            <text x="16" y="70" class="caption">Cold open, top, nut graf, tag, social cut</text>
+            <text x="16" y="126" class="caption">Click for prompt</text>
+          </g>
+          <g class="card" data-panel="qa3" transform="translate(560,16)">
+            <rect width="260" height="150" rx="12" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="34" class="caption">Verification kit</text>
+            <text x="16" y="70" class="caption">Citations, corroboration, image forensics, embargoes</text>
+            <text x="16" y="126" class="caption">Click for checklist</text>
+          </g>
+          <g class="card" data-panel="qa4" transform="translate(840,16)">
+            <rect width="260" height="150" rx="12" fill="url(#g2)" stroke="rgba(255,255,255,0.12)" filter="url(#soft)" />
+            <text x="16" y="34" class="caption">Field kit</text>
+            <text x="16" y="70" class="caption">Shot list, lower thirds, live read safety net</text>
+            <text x="16" y="126" class="caption">Click for checklist</text>
+          </g>
+        </g>
+
+        <!-- Footer help text -->
+        <g transform="translate(80,610)">
+          <text x="0" y="0" class="caption">Tip: press the keys shown to open panels faster</text>
+          <text x="0" y="26" class="tip">Keys: <tspan class="kbd">1</tspan> 0 to 3 • <tspan class="kbd">2</tspan> 3 to 6 • <tspan class="kbd">3</tspan> 6 to 9 • <tspan class="kbd">4</tspan> 9 to 12 • <tspan class="kbd">Q</tspan> Pitch • <tspan class="kbd">W</tspan> Script • <tspan class="kbd">E</tspan> Verify • <tspan class="kbd">R</tspan> Field</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="side" id="panel">
+      <h2 id="p-title">Welcome</h2>
+      <p id="p-desc">Click a card on the left to load steps, tools, and prompts. This side panel becomes the cheat sheet. Copy anything into your notes or CMS. Everything is designed for a D.C. anchor and reporter who wants speed with standards.</p>
+      <div class="btnrow" id="p-tags"></div>
+      <ol id="p-list"></ol>
+
+      <div class="cta" id="p-cta"></div>
+      <div class="legend">
+        <span><span class="dot" style="background: var(--accent)"></span>AI assist</span>
+        <span><span class="dot" style="background: var(--warn)"></span>Human review</span>
+        <span><span class="dot" style="background: var(--ok)"></span>Publish ready</span>
+      </div>
+      <p class="note">Security note: keep unpublished material off public tools. Store footage and drafts in the newsroom system first. Use private API keys. Follow station legal and editorial rules.</p>
+    </aside>
+  </div>
+
+  <script>
+    const panel = document.getElementById('panel');
+    const pTitle = document.getElementById('p-title');
+    const pDesc  = document.getElementById('p-desc');
+    const pTags  = document.getElementById('p-tags');
+    const pList  = document.getElementById('p-list');
+    const pCta   = document.getElementById('p-cta');
+
+    const data = {
+      m3: {
+        title: '0 to 3 months • Setup and quick wins',
+        desc: 'Stand up a safe, fast pipeline from field to script. Win back hours through reliable automation.',
+        tags: ['Otter or Whisper', 'Notion', 'ChatGPT', 'Perplexity', 'Frame.io'],
+        steps: [
+          'Transcription pipeline: phone audio to folder to auto transcript using Whisper or Otter',
+          'Research copilot: set up ChatGPT and a web search tool with custom instructions for your beat',
+          'Template hub: on air script, web article, and social cut templates in Notion or Google Docs',
+          'Voice protection: configure default fact check prompts and citation requirements',
+          'Live read backup: generate emergency two line summaries for breaking news'
+        ],
+        cta: [
+          ['Open prompt: Research copilot', 'javascript:void(0)', `Prompt: Act as a D.C. metro news researcher. Return 5 concise bullets with citations for any topic I paste. Always show sources, dates, and quote any claims. Flag uncertainty.`],
+          ['Install Whisper local', 'https://github.com/openai/whisper', 'Guide for local offline transcription']
+        ]
+      },
+      m6: {
+        title: '3 to 6 months • Workflows and templates',
+        desc: 'Codify the way you work so the team can repeat it. Improve reliability and speed.',
+        tags: ['Playbooks', 'FOIA', 'Checklists', 'Style guide'],
+        steps: [
+          'Investigative research kit with a repeatable search pattern and contact tree',
+          'FOIA assistant: draft requests, track deadlines, suggest agencies and records',
+          'Style tuned scriptwriter: load examples and fine tune tone with few shot prompts',
+          'Lower thirds generator that pulls names and titles from notes',
+          'A roll and B roll shot list generator based on story outline'
+        ],
+        cta: [
+          ['FOIA starter prompt', 'javascript:void(0)', 'Prompt: Draft a FOIA request for the following event. Include specific records, date ranges, and the public interest rationale. Output as a letter.'],
+          ['Story kit template', 'javascript:void(0)', 'Outline sections: Context, Stakeholders, Timeline, Claims, Evidence, What viewers can do']
+        ]
+      },
+      m9: {
+        title: '6 to 9 months • Scale and collaboration',
+        desc: 'Build libraries and shared assets. Reduce duplicated effort.',
+        tags: ['Segment library', 'B roll finder', 'Fact check console'],
+        steps: [
+          'Segment library with search tags and re-versioning for sweeps and specials',
+          'B roll finder that maps keywords to your archive with suggested cutaways',
+          'Fact check console that enforces source diversity and date checks',
+          'Auto build rundowns for web, YouTube, and socials from a single source'
+        ],
+        cta: [
+          ['Build a tag scheme', 'javascript:void(0)', 'People, Places, Issues, Agencies, Dates, Outcomes'],
+          ['Archive map prompt', 'javascript:void(0)', 'Analyze this transcript and suggest 10 searchable B roll terms from our archive']
+        ]
+      },
+      m12: {
+        title: '9 to 12 months • Personalization and IP',
+        desc: 'Distill your voice and create evergreen value. Explore monetizable IP with ethics intact.',
+        tags: ['Personal voice', 'Evergreen explainers', 'Audience loops'],
+        steps: [
+          'Build a personal voice rubric with do and do not examples',
+          'Produce a set of evergreen explainers on recurring civic topics with yearly refresh tasks',
+          'Experiment with newsletters and text updates while complying with employer policy',
+          'Measure retention and completion across platforms and feed insights back into scripts'
+        ],
+        cta: [
+          ['Voice rubric template', 'javascript:void(0)', 'Tone, pacing, phrases to avoid, sign off lines, standards for attribution'],
+          ['Explainer brief prompt', 'javascript:void(0)', 'Create a 90 second explainer brief with a clear CTA and sources']
+        ]
+      },
+      qa1: {
+        title: 'Quick action • Pitch generator',
+        desc: 'Turn raw notes into a clean, source backed pitch in under 60 seconds.',
+        tags: ['Angles', 'Sources', 'Risk flags'],
+        steps: [
+          'Paste notes',
+          'Get 3 angles with who is affected and why now',
+          'Receive 5 sources with contact paths and current titles',
+          'See risk flags: legal, safety, accuracy',
+          'One paragraph pitch with headline options'
+        ],
+        cta: [
+          ['Copy the prompt', 'javascript:void(0)', 'You are my pitch generator. Return 3 angles, 5 credible sources with links and current titles, 3 risk flags, and a one paragraph pitch. Use today’s date and DC context.']
+        ]
+      },
+      qa2: {
+        title: 'Quick action • Script builder',
+        desc: 'Generate a tight script with structure that fits the show.',
+        tags: ['Structure', 'Voice', 'Timing'],
+        steps: [
+          'Cold open and sound bite suggestions',
+          'Top, setup, nut graf, develop, close',
+          'Lower thirds and supers list',
+          'Two alt tags for web and YT description'
+        ],
+        cta: [
+          ['Copy the prompt', 'javascript:void(0)', 'Build a 90 second script with the following structure. Include suggested sound bites and two alt tags.']
+        ]
+      },
+      qa3: {
+        title: 'Quick action • Verification kit',
+        desc: 'Protect trust. No surprises on air. Make the chain of evidence visible.',
+        tags: ['Citations', 'Dates', 'Images'],
+        steps: [
+          'Require citations with dates next to claims',
+          'Cross check names and titles today',
+          'Run image forensics and reverse search',
+          'Write the one line correction plan before air'
+        ],
+        cta: [
+          ['Open checklist', 'javascript:void(0)', 'Verify names, titles, dates, locations, numbers, and embargoes. Capture links in your CMS.']
+        ]
+      },
+      qa4: {
+        title: 'Quick action • Field kit',
+        desc: 'Stay calm in the scramble. Have the reads and labels ready.',
+        tags: ['Shot list', 'L3s', 'Live read'],
+        steps: [
+          'Generate a shot list from the outline',
+          'Auto build lower thirds from names in notes',
+          'Create two line live read backup',
+          'Safety reminder for scene and team'
+        ],
+        cta: [
+          ['Copy the prompt', 'javascript:void(0)', 'From this outline, produce a shot list, L3s with names and titles, and a two line live read backup.']
+        ]
+      }
+    };
+
+    function loadPanel(key) {
+      const item = data[key];
+      if (!item) return;
+      pTitle.textContent = item.title;
+      pDesc.textContent = item.desc;
+      pTags.innerHTML = '';
+      item.tags.forEach(t => {
+        const b = document.createElement('span');
+        b.className = 'chip';
+        b.textContent = t;
+        pTags.appendChild(b);
+      });
+      pList.innerHTML = '';
+      item.steps.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        pList.appendChild(li);
+      });
+      pCta.innerHTML = '';
+      item.cta.forEach(([label, href, tip]) => {
+        const a = document.createElement('a');
+        a.textContent = label;
+        a.href = href;
+        a.addEventListener('click', (e) => {
+          if (href.startsWith('javascript')) {
+            e.preventDefault();
+            navigator.clipboard.writeText(tip).then(() => {
+              a.textContent = label + ' • copied';
+              setTimeout(() => a.textContent = label, 1400);
+            }).catch(() => {
+              alert(tip);
+            });
+          }
+        });
+        pCta.appendChild(a);
+      });
+    }
+
+    // Click handlers for SVG cards
+    document.querySelectorAll('svg .card').forEach(el => {
+      el.addEventListener('click', () => loadPanel(el.getAttribute('data-panel')));
+    });
+
+    // Keyboard shortcuts
+    const keymap = { '1':'m3','2':'m6','3':'m9','4':'m12','q':'qa1','w':'qa2','e':'qa3','r':'qa4' };
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (keymap[k]) loadPanel(keymap[k]);
+    });
+
+    // Default panel
+    loadPanel('m3');
+  </script>
+</body>
+</html>
